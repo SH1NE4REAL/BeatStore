@@ -1,13 +1,15 @@
 package com.shine.beatstore.controller;
-
+import com.shine.beatstore.common.result.Result;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@RequestMapping("/api/test")
 public class TestController {
 
-    @GetMapping("/api/test")
-    public String test() {
-        return "BeatStore started";
+    @GetMapping("/ping")
+    public Result<String> ping() {
+        return Result.success("BeatStore is running");
     }
 }
